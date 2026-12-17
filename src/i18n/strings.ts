@@ -84,7 +84,7 @@ export const strings: Record<'en' | 'fi', Strings> = {
       cta: 'Find nearby restaurants',
     },
     category: {
-      All: 'All',
+      All: 'Home',
       'Newari Cuisine': 'Newari Cuisine',
       'Street Food': 'Street Food',
       'Traditional Meals': 'Traditional Meals',
@@ -162,7 +162,7 @@ export const strings: Record<'en' | 'fi', Strings> = {
       cta: 'Etsi lähiravintoloita',
     },
     category: {
-      All: 'Kaikki',
+      All: 'Koti',
       'Newari Cuisine': 'Newarilainen keittiö',
       'Street Food': 'Katuruoka',
       'Traditional Meals': 'Perinteiset ateriat',
