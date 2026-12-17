@@ -2,109 +2,86 @@
 
 ## Overall use of AI
 
-I designed the app, chose the dishes and categories, wrote the recipes and ran all manual testing on my iPhone using Expo Go.
+Tools and models: Lovable, and Claude Sonnet (free plan).
 
-I used AI coding tools as a helper during development, especially for:
+AI tools were used to write about 60–70% of the code. I did not simply copy and paste it: I decided how the app should look and work, and asked AI for help when I could not solve something on my own. I designed the app, chose the dishes and categories, and ran the manual tests. The recipes are based on recipes I found online; I pasted them to Claude, which rewrote them into the app's format.
+
+I used AI coding tools especially for:
 
 - fixing TypeScript errors and mismatched types,
 - debugging the Nearby restaurants / location feature (Overpass timeouts, HTTP 502, non-JSON responses),
 - writing some React Native code that I could not write confidently from my web development background alone,
 - drafting parts of the README and this log.
 
-I reviewed the code, accepted what made sense, changed what did not fit, and verified the final behaviour on a real device. No API keys or personal data are in the code or in this log.
+I reviewed the code, accepted what made sense, changed what did not fit, and verified the behaviour on a real device. No API keys or personal data are in the code or in this log.
 
 ## Representative examples
 
+The prompts are short summaries, not exact quotes.
+
 ### 1. Choosing the APIs
 
-I wanted free services with no API key so the assessor could run the app without paying. I chose Wikipedia for dish details, OpenStreetMap Overpass for restaurants, and Nominatim for converting a typed city into coordinates.
+**Prompt:** "Find free APIs without keys for dish details and Nepali restaurants."
 
-I checked the services with curl from my Ubuntu terminal. Overpass sometimes returned 502 "at capacity", so I added a fallback to overpass.openstreetmap.fr.
+I wanted free services so the assessor could run the app without paying. I chose Wikipedia for dish details, OpenStreetMap Overpass for restaurants, and Nominatim for converting a typed city into coordinates. I checked the services with curl from my Ubuntu terminal.
 
 Accepted: the API design and query structure.
-Rejected: Photon and Nominatim for restaurant search, because they returned random or very limited results. They are only used for place lookup where appropriate.
+Rejected: Photon and Nominatim for restaurant search, because they returned random or very limited results. Nominatim is used only for place lookup.
 
 ### 2. Fixing the Nearby location feature
 
-The Nearby search kept failing with "Something went wrong", then "not valid JSON", then timeouts.
+**Prompt:** "Nearby search fails with errors and timeouts. Help me debug it."
 
-How I debugged it:
+The search failed with "Something went wrong", then "not valid JSON", then timeouts. I added temporary console logs, checked GPS permission and geocoding, and saw HTTP 502 from overpass-api.de. I also tested the kumi.systems server, which returned an HTML page, so it is not used in the app. overpass.openstreetmap.fr returned JSON with 6 Tampere restaurants.
 
-- added temporary console.log for coordinates, request URL, HTTP status and result counts,
-- checked that GPS permission and Nominatim geocoding worked,
-- saw HTTP status: 502 from overpass-api.de and an HTML page from kumi.systems,
-- tested overpass.openstreetmap.fr and it returned JSON with 6 Tampere restaurants.
-
-What I changed: added the French mirror as fallback, made http.ts read the response as text before JSON parsing, and showed a clear "service busy" message with Retry instead of "not valid JSON".
-
-How I verified: logs showed Overpass raw elements = 6 and Nearby: results = 6, and the screen displayed the 6 restaurants for both city search and GPS.
+Changed: added that server as a fallback, safer response parsing, and a clear error with Retry.
+Verified: the logs and the screen showed 6 restaurants for both city search and GPS.
 
 ### 3. Local dish images and layout
 
-I had 10 downloaded images with different sizes and formats. They were showing zoomed or cropped.
+**Prompt:** "My dish photos look zoomed or cropped. Fix the layout."
 
-Tried and rejected: resizeMode="cover" made portrait images crop badly.
-
-Accepted: imageUrl: number | string, require('../../assets/...') in the dish data, and resizeMode="contain" with an adjusted photo height in the detail screen. I tested each dish on the phone and adjusted until Dhindo and the others looked correct.
+Rejected: resizeMode="cover", which cropped portrait images badly.
+Accepted: local images with require(), resizeMode="contain" and an adjusted photo height in the detail screen.
+Verified: opened each dish on the phone and adjusted until all looked correct.
 
 ### 4. Types and recipes
 
-The project had many TypeScript errors after I changed the dish list and recipe structure.
+**Prompt:** "Fix the TypeScript errors and put these recipes into the app's format."
 
-I used AI to help add dishId and keywords consistently, fix DishDetails and openNow types, and update the recipe data for all 10 dishes.
+AI helped add dishId and keywords consistently, fix the DishDetails and openNow types, and format the recipes for all 10 dishes.
+Verified: every dish detail screen showed its recipe.
 
-I checked every dish detail screen on the phone to confirm the recipe section appeared instead of the "coming soon" message.
+### 5. English/Finnish language switch
 
-### 5. English/Finnish language switch and cloche category explorer
+**Prompt:** "Add an English/Finnish switch for labels, descriptions and recipes."
 
-I wanted Finnish users to be able to read recipes and UI labels, and a more interesting way to pick categories than a row of chips.
+Added: LanguageContext.tsx, strings.ts, dishDescriptionsFi.ts, recipesFi.ts and LanguageSwitch.tsx.
+Verified: switched languages on Home, Dish details and Nearby.
 
-### 6. Spinning cloche category table (idea and learning)
+### 6. Spinning cloche category table
 
-I wanted a more playful way to choose categories than the chips, so I came up with the idea of a cloche lid opening and a round brass table with bowls on the rim; the table spins and the bowl under the red marker becomes the chosen category. The idea was mine, not something I asked AI to invent.
+**Prompt:** "Make a cloche that opens a spinning table where I pick a category."
 
-I used AI to help implement the gesture and animation logic in React Native, especially:
+I wanted a more playful way to choose categories than chips. The idea of a cloche opening to a round brass table with bowls in a rotating the table was mine which Ai helped me build, snapping to the nearest bowl, keeping labels upright, preventing the page from scrolling during a spin, and dropping in the dish cards with Animated.
 
-- rotating the table from finger angle with `PanResponder`,
-- snapping to the nearest bowl and selecting it,
-- keeping bowl labels upright while the table spins,
-- hiding the cloche plate when open,
-- making the dish cards drop in with `Animated`,
-- preventing the outer ScrollView from stealing the spin gesture.
-
-Tried and rejected: `react-native-reanimated` + gesture-handler version caused Expo Go compatibility and timing issues; a vertical category list was simpler but less fun. The final version uses only React Native `Animated` and `PanResponder`, so it works reliably in Expo Go.
-
-How I verified: opened the cloche, spun the table with a finger inside the brass plate (page did not scroll), released and saw it snap to a bowl; tapped bowls and centre; checked labels stayed upright; selected a category and saw the dish cards drop in; switched EN/FI and saw hint text change.
-
-What was added:
-
-- `src/i18n/LanguageContext.tsx` with `language: 'en' | 'fi'`
-- `src/i18n/strings.ts` with English and Finnish UI labels
-- `src/data/dishDescriptionsFi.ts` with Finnish dish descriptions
-- `src/data/recipesFi.ts` with Finnish ingredients and steps
-- `src/components/LanguageSwitch.tsx` shown on Home and ScreenHeader
-- `src/components/ClocheExplorer.tsx` — a simple cloche-shaped toggle that opens a vertical list of categories
-
-What was tried and rejected: an animated cloche lid with steam and a horizontal snapping carousel were attempted first, but they did not work reliably inside a FlatList header and were replaced with a simple non-animated component.
-
-How I verified: switched EN/FI on the phone, checked Home labels, dish description, recipe ingredients/steps and Nearby labels; opened the cloche, selected a category, and confirmed the list filtered; tapped the cloche again to close.
+Rejected: a Reanimated and gesture-handler version that caused problems in Expo Go, a cloche with steam and a horizontal carousel that did not work reliably, and a plain vertical list that was less fun.
+Verified: spun the table, tapped bowls and the centre Home bowl, checked that labels stayed upright and the page did not scroll, and saw the dish cards drop in.
 
 ## What was verified
 
 | Check | Result |
 | --- | --- |
 | npm run typecheck | 0 errors (final state) |
-| iPhone + Expo Go | Main flows, recipes, GPS location, city search, permission denial, error/Retry all tested manually |
-| Overpass live query from Ubuntu terminal | Returned 6 Tampere restaurants (HTTP 200) |
-| Overpass from phone | Works with overpass.openstreetmap.fr fallback; overpass-api.de sometimes 502 |
-| Automated tests | Some older tests are outdated; manual testing was used for final verification |
-| Spinning cloche | Tested spin, snap, tap bowl, centre All, labels upright, no page scroll during spin, dish drop-in on iPhone |
+| iPhone + Expo Go | Main flows, recipes, GPS location, city search, permission denial and error/Retry tested manually |
+| Overpass query from Ubuntu terminal | Returned 6 Tampere restaurants (HTTP 200) |
+| Overpass from phone | Works with the fallback server; overpass-api.de sometimes returns 502 |
+| Spinning cloche | Spin, snap, tap bowl, centre Home, upright labels and dish drop-in tested on iPhone |
 
 ## What I learned
 
-- A public API can be available from a PC and fail from a phone on the same network, or fail intermittently due to server capacity.
-- Always check the HTTP status and response body before assuming JSON.
-- React Native image sizing needs testing with real mixed-size images, not just one sample.
-- Clear error states with Retry make debugging and user experience much better.
--Components inside a FlatList header can remount and lose state; moving complex UI outside the header or simplifying it is more reliable.
-- Localization is more than a dictionary: dish names, descriptions and recipes all need handling.
+- A public API can fail intermittently, so check the HTTP status before parsing JSON.
+- Clear error messages and Retry help both users and debugging.
+- Images of different sizes need testing on a real device.
+- Components inside a FlatList header can remount and lose state.
+- Translation covers descriptions and recipes, not only buttons.

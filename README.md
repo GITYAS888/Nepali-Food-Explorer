@@ -99,20 +99,19 @@ On the iPhone, open Expo Go and scan the QR code. Tunnel mode is useful if the p
 2. **Distances are straight-line** (Haversine), not walking or driving. When you search a city, distances are from the city centre. When you use GPS, distances are from your current position.
 3. **Recipes are bundled locally** and written with AI help; times and quantities are approximate.
 4. **No favourites or saved data.**
-5. **Google Places is optional and not used by default.** The assessor does not need a key.
-6. **Images are local** in `assets/`; sources and licences are listed in `assets/ATTRIBUTION.md`.
-7. **Tunnel mode** was used for testing because LAN mode was blocked on the test Wi-Fi.
-8. **Expo Go version** must support SDK 58.
-9. **Finnish translations are static local strings**, not API data. Finnish is not persisted after restart.
-10. **Category explorer** is a simple cloche-styled toggle with a spinning brass table (React Native Animated + PanResponder, not Reanimated). It is intended as a playful extra feature, not a production-grade carousel.
+5. **Images are local** in `assets/`; sources and licences are listed in `assets/ATTRIBUTION.md`.
+6. **Tunnel mode** was used for testing because LAN mode was blocked on the test Wi-Fi.
+7. **Expo Go version** must support SDK 58.
+8. **Finnish translations are static local strings**, not API data. Finnish is not persisted after restart.
+9. **Category explorer** is a simple cloche-styled toggle with a spinning brass table (React Native Animated + PanResponder, not Reanimated). It is intended as a playful extra feature, not a production-grade carousel.
 
 ## Testing
 
-I tested the main flows on a physical iPhone with Expo Go. The manual test table is in `TESTING.md`. Some older automated tests may not match the final dish list, so `npm test` may fail; manual testing is the main verification for this submission.
+I tested the main flows on a physical iPhone with Expo Go and the app was also checked on Android. The test table is in `TESTING.md`.
 
 ## AI use
 
-I used AI tools to help with parts of the code (especially fixing the location/Overpass issues and some React Native logic). I designed the app, made the dish/category/recipe decisions, and ran all manual tests on my iPhone.The idea for the spinning cloche table was mine; I wanted to try something interactive and fun, and I learned the animation/gesture handling while building it with AI help. Full details are in `AI_LOG.md`.
+AI tools were used to write about 60–70% of the code. I designed the app, reviewed and adapted the code, and asked AI for help when I could not solve something on my own. The spinning table was my idea. Details are in `AI_LOG.md`.
 
 ## Image attribution
 
