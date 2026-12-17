@@ -1,79 +1,38 @@
 # Manual test plan
 
 Device tested: iPhone with Expo Go (iOS).  
-How started: npx expo start --tunnel --clear, QR code scanned in Expo Go.  
-Date / tester: 16 December 2026, Yashasvi Neupane.
-
-Restaurant source shown on Nearby screen: OpenStreetMap (Overpass, primary overpass-api.de with fallback overpass.openstreetmap.fr).  
+How started: `npx expo start --tunnel --clear`, QR code scanned in Expo Go.  
+Date / tester: 16–17 December 2026, Yashasvi Neupane.  
+Restaurant source on Nearby screen: OpenStreetMap (Overpass, primary overpass-api.de with fallback overpass.openstreetmap.fr).  
 Expo Go version: supports SDK 58.
 
 ## Test table
 
 | ID | Scenario | Steps | Expected result | Actual result | Pass? |
 | --- | --- | --- | --- | --- | --- |
-| T01 | Main flow | Start app → tap Momo → read recipe → tap Find restaurants → tap Use my location | Dishes and recipe visible; permission dialog appears; restaurants appear sorted by distance or a clear message | Momo opens with photo, full recipe and button; Nearby requests permission and shows 6 Tampere restaurants with distances from GPS | Yes |
-
-| T02 | Explore list | Open app | 10 dishes across 5 categories, local photos, search box | All 10 dishes appear grouped by category with local photos and search box | Yes |
-
-| T03 | Search / filter | Type "momo", then "thukpa", then clear | List narrows; clearing shows all 10 again | List filtered correctly and cleared back to all 10 | Yes |
-
-| T04 | Empty search | Type "pizza" | "No dishes found" message | No dishes found message appeared | Yes |
-
-| T05 | Dish details | Open Momo and Thukpa | Photo, description, full recipe, button to nearby | Both showed photo, description, recipe and nearby button | Yes |
-
-| T06 | Back navigation | Home → Dish → Nearby, then back arrow / swipe | Returns one screen each time | Back navigation returned one screen each time | Yes |
-
-| T07 | City search | Type "Tampere" → Search | 6 Tampere restaurants sorted by distance from city centre | 6 places found near Tampere: Baglung Durbar 360 m, The Everest Cuisine 429 m, Subham 449 m, Ravintola Aama 542 m, Yak-Nak, Momo Hub | Yes |
-
-| T08 | City search – Kathmandu | Type "Kathmandu" → Search | Restaurants near Kathmandu centre | Restaurants shown with distances from Kathmandu centre (e.g. 411 m, 360 m) | Yes |
-
-| T09 | GPS search | Tap Use my location → Allow | Coordinates from phone; restaurants sorted by distance from current location | Permission granted; GPS from Hervanta; same 6 Tampere restaurants shown at ~6.4–6.7 km from current location | Yes |
-
-| T10 | Permission denied | Deny location permission; then type "Tampere" | Clear denied message; typed city search still works | Denied message appeared; typed city search still returned results | Yes |
-
-| T11 | Radius change | After results, switch 10 km → 5 km → 25 km | List updates; at 5 km from Hervanta GPS no Tampere restaurants (empty state) | List updated when radius changed; 5 km from Hervanta returned the empty state | Yes |
-
-| T12 | Empty restaurant result | Search a small place far from Nepali restaurants or use 5 km radius in Hervanta |0 places found near your current location, followed by "No Nepali restaurants found in this area. Try a larger radius." | Empty state message appeared | Yes |
-
-| T13 | Server busy / error | Trigger when Overpass returns 502/timeout (observed during development) | Clear message + Retry button; no crash | overpass-api.de returned 502 capacity page during testing; app showed clear busy message with Retry and fallback overpass.openstreetmap.fr returned results | Yes |
-
-| T14 | Retry | After T13, tap Retry when network is back | Results load without restarting app | Retry loaded results without restarting the app | Yes |
-
-| T15 | Unknown place | Search "Qwertyqwerty" | "Could not find ... Check the spelling" | Message shown and no Retry button | Yes |
-
-| T16 | Open in maps | Tap Directions on a restaurant | Apple Maps opens at that place | Apple Maps opened at the restaurant | Yes |
-
-| T17 | Keyboard and layout | Tap City field on Nearby | Keyboard does not hide field, Search button, or validation message | Keyboard did not cover field or Search button | Yes |
-
-| T18 | Recipes for all dishes | Open all 10 dishes | Every dish shows a recipe (no "coming soon") | All 10 dishes showed recipe with ingredients and steps | Yes |
-
-| T19 | Local images | Open all 10 dishes | Every dish shows its own local photo, not zoomed or cut off | All 10 dishes showed their own local photo; detail layout adjusted so none were badly cropped | Yes |
-
-| T20 | Readability / safe areas | Check all screens on iPhone with notch/Dynamic Island | Text readable, nothing hidden behind system bars | Text readable; nothing hidden behind system bars | Yes |
-
-| T21 | Language switch EN → FI | On Home tap FI | Home hero, search placeholder, popular title, category labels, CTA button change to Finnish | | |
-
-| T22 | Finnish dish detail | Open Momo with FI active | Description, difficulty label, recipe facts, ingredients and steps in Finnish | | |
-
-| T23 | Finnish Nearby | Open Nearby with FI active | Labels and messages in Finnish; restaurant names/addresses stay as data | | |
-
-| T24 | Cloche opens categories | Tap the cloche on Home | Cloche opens a vertical list of categories below it | | |
-
-| T25 | Category selection | Tap a category in the cloche list | List filters to that category and cloche closes | | |
-
-| T26 | Cloche close/reopen | Tap cloche again or select a category | Cloche closes; tapping again reopens | | |
-
-| T27 | Language switch back to EN | Tap EN | UI and recipes return to English | | |
-
-| T28 | Cloche spin gesture | Open cloche, put finger inside brass plate, drag around | Table rotates smoothly; page does not scroll while finger is inside plate | | |
-
-| T29 | Cloche snap and select | Release spin | Table snaps to nearest bowl under red marker and selects that category | | |
-
-| T30 | Cloche tap bowl | Tap a rim bowl | Table turns shortest way, bowl selected, category list filtered | | |
-| T31 | Cloche centre All | Tap centre bowl | Selects All; all bowls lit | | |
-
-| T32 | Labels upright | While spinning, observe bowl labels | Labels stay upright (do not rotate/slant with table) | | |
-
-| T33 | Dish drop-in | Select a category | Dish cards drop in slowly and softly | | |
-
-| T34 | Cloche no plate line | Open cloche | Thin plate line is hidden when table is open | | |
+| T01 | Main flow with GPS | Open Momo → Find restaurants → Use my location → Allow | Recipe visible; permission dialog appears; restaurants sorted by distance from current location | Permission granted in Hervanta; 6 Tampere restaurants shown at about 6.4–6.7 km | Yes |
+| T02 | Home and all dishes | Open app, then open the cloche and select All | Only popular dishes at first; the cloche gives access to all 10 dishes by category, with local photos | Matched the expected result | Yes |
+| T03 | Search | Type "momo", then "thukpa", then clear | List shows matching dishes; clearing restores the starting list | Matched the expected result | Yes |
+| T04 | Empty search | Type "pizza" | "No dishes found" message | Message appeared | Yes |
+| T05 | Dish details | Open all 10 dishes | Each has its own photo, description, recipe and nearby button | All shown; photos not badly cropped | Yes |
+| T06 | Back navigation | Home → Dish → Nearby, then back | One screen back each time | Worked as expected | Yes |
+| T07 | City search, Tampere | Type "Tampere" → Search | Restaurants sorted by distance from city centre | 6 places, e.g. Baglung Durbar 360 m, The Everest Cuisine 429 m, Subham 449 m | Yes |
+| T08 | City search, Kathmandu | Type "Kathmandu" → Search | Restaurants near Kathmandu centre | Results shown with distances, e.g. 360 m, 411 m | Yes |
+| T09 | Permission denied | Deny location, then search "Tampere" | Clear message; city search still works | Worked as expected | Yes |
+| T10 | Radius and empty result | From Hervanta GPS, switch 10, 5 and 25 km | List updates; 5 km shows "No Nepali restaurants found" | List updated; empty message shown at 5 km | Yes |
+| T11 | Unknown place | Search "Qwertyqwerty" | "Could not find" message | Message shown, no Retry button | Yes |
+| T12 | Server busy and retry | Overpass 502 response (observed during development) | Clear message and Retry; no crash | Busy message shown; fallback and Retry returned results without restart | Yes |
+| T13 | No network | Airplane mode, search a new city, reconnect, tap Retry | Error with Retry; results load after reconnecting | Matched the expected result | Yes |
+| T14 | Open in maps | Tap Directions on a restaurant | Apple Maps opens at that place | Apple Maps opened correctly | Yes |
+| T15 | Keyboard | Tap City field on Nearby | Field, button and messages stay visible | Nothing important was covered | Yes |
+| T16 | Readability and safe areas | Check all screens on iPhone | Text readable; nothing behind system bars | Matched the expected result | Yes |
+| T17 | Finnish Home | Tap FI on Home | Labels, category names and buttons in Finnish | Matched the expected result | Yes |
+| T18 | Finnish dish detail | Open Momo with FI active | Description, recipe facts, ingredients and steps in Finnish | Matched the expected result | Yes |
+| T19 | Finnish Nearby | Open Nearby with FI active | Labels and messages in Finnish; restaurant data unchanged | Matched the expected result | Yes |
+| T20 | Back to English | Tap EN | UI and recipes return to English | Matched the expected result | Yes |
+| T21 | Cloche open and close | Open, close and reopen the cloche | Spinning table appears and closes; plate line hidden when open | Matched the expected result | Yes |
+| T22 | Spin gesture | Drag inside the brass plate | Table rotates smoothly, labels stay upright, page does not scroll | Matched the expected result | Yes |
+| T23 | Snap and select | Release the spin | Table snaps to the nearest bowl and selects its category | Matched the expected result | Yes |
+| T24 | Tap a bowl | Tap a rim bowl | Table turns the shortest way; dish list filters | Matched the expected result | Yes |
+| T25 | All categories | Tap the centre bowl | All selected and all bowls lit | Matched the expected result | Yes |
+| T26 | Dish drop-in | Select a category | Dish cards drop in softly | Matched the expected result | Yes |
