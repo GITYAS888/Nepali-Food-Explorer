@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Nepali Cuisine Explorer",
+    "slug": "nepali-cuisine-explorer",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/Momo.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F5EFE7",
+    "splash": {
+      "image": "./assets/Momo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F5EFE7"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.example.nepalicuisineexplorer"
+    },
+    "android": {
+      "package": "com.example.nepalicuisineexplorer",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/Momo.png",
+        "backgroundColor": "#A9292E"
+      }
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Nepali Cuisine Explorer uses your location to find Nepali restaurants near you."
+        }
+      ]
+    ]
+  }
+}
