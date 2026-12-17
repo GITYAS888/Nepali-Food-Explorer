@@ -16,7 +16,8 @@ Author: Yashasvi Neupane
 ## Platform
 
 - Target: **iPhone using Expo Go** (React Native + Expo).
-- Code is shared; Android should also work but I tested on a physical iPhone with Expo Go.
+- Also checked on Android.
+- Code is shared;
 - I used `npx expo start --tunnel --clear` because normal LAN mode was blocked on my network.
 
 ## Language switch
@@ -94,7 +95,7 @@ On the iPhone, open Expo Go and scan the QR code. Tunnel mode is useful if the p
 
 ## Known limitations
 
-1. **Restaurant data depends on OpenStreetMap.** Not every Nepali restaurant is mapped, and outside Nepal the results can be very sparse. The public Overpass servers are sometimes busy and return 502/timeout; the app then shows a clear error with Retry and tries a fallback mirror (`overpass.openstreetmap.fr`).
+1. **Restaurant data depends on OpenStreetMap.** so some restaurants may be missing or outdated. In my tests, Tampere, Helsinki and Kathmandu all returned useful results, but I did not check them for completeness. Public Overpass servers are sometimes busy; the app tries a fallback server (`overpass.openstreetmap.fr`) and offers Retry.
 2. **Distances are straight-line** (Haversine), not walking or driving. When you search a city, distances are from the city centre. When you use GPS, distances are from your current position.
 3. **Recipes are bundled locally** and written with AI help; times and quantities are approximate.
 4. **No favourites or saved data.**
